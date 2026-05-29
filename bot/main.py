@@ -2,6 +2,7 @@ import logging
 import asyncio
 
 from bot.keep_alive import keep_alive
+
 from telegram import Update
 from telegram.ext import (
     Application,
@@ -69,8 +70,6 @@ async def safe_handle_message(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE
 ):
-
-    # SKIP IF ALREADY HANDLED
 
     if context.user_data.get("handled"):
 
@@ -155,7 +154,9 @@ async def post_init(app):
 # =========================
 
 def main():
-keep_alive()
+
+    keep_alive()
+
     app = (
         Application.builder()
         .token(BOT_TOKEN)
@@ -163,17 +164,13 @@ keep_alive()
         .build()
     )
 
-    # =========================
-    # GLOBAL ERROR HANDLER
-    # =========================
+    # ERROR HANDLER
 
     app.add_error_handler(
         error_handler
     )
 
-    # =========================
     # NATURAL SCHEDULER
-    # =========================
 
     app.add_handler(
         MessageHandler(
@@ -183,9 +180,7 @@ keep_alive()
         group=0
     )
 
-    # =========================
     # CONTACT AI
-    # =========================
 
     app.add_handler(
         MessageHandler(
@@ -195,9 +190,7 @@ keep_alive()
         group=0
     )
 
-    # =========================
-    # ADMIN AI CONTROL
-    # =========================
+    # ADMIN AI
 
     app.add_handler(
         MessageHandler(
@@ -207,76 +200,19 @@ keep_alive()
         group=1
     )
 
-    # =========================
     # COMMANDS
-    # =========================
 
-    app.add_handler(
-        CommandHandler(
-            "today",
-            today
-        )
-    )
+    app.add_handler(CommandHandler("today", today))
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("mood", set_mood))
+    app.add_handler(CommandHandler("search", search_command))
+    app.add_handler(CommandHandler("showlast", show_last_image))
+    app.add_handler(CommandHandler("remind", remind))
+    app.add_handler(CommandHandler("connect", connect))
+    app.add_handler(CommandHandler("sendlater", sendlater))
+    app.add_handler(CommandHandler("userinfo", userinfo))
 
-    app.add_handler(
-        CommandHandler(
-            "start",
-            start
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "mood",
-            set_mood
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "search",
-            search_command
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "showlast",
-            show_last_image
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "remind",
-            remind
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "connect",
-            connect
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "sendlater",
-            sendlater
-        )
-    )
-
-    app.add_handler(
-        CommandHandler(
-            "userinfo",
-            userinfo
-        )
-    )
-
-    # =========================
     # IMAGE HANDLER
-    # =========================
 
     app.add_handler(
         MessageHandler(
@@ -285,9 +221,7 @@ keep_alive()
         )
     )
 
-    # =========================
     # SAFE TEXT HANDLER
-    # =========================
 
     app.add_handler(
         MessageHandler(
