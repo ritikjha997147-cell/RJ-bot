@@ -1,6 +1,7 @@
 import logging
 import asyncio
 
+from bot.keep_alive import keep_alive
 from telegram import Update
 from telegram.ext import (
     Application,
